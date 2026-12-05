@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { MessageSquare, Folder, Award, FileText, Send, CheckSquare, Square, Check, Clipboard, Search, PlusCircle, Paperclip } from "lucide-react";
 import { Profile, MatchRequest } from "../types";
+import { RRACCOON_SCOUT_IMG } from "../assets/mascot";
 
 interface ChatWorkspaceProps {
   profile: Profile;
@@ -38,9 +39,10 @@ export function ChatWorkspace({ profile, userProfile, onBack }: ChatWorkspacePro
       time: "10:45 AM"
     },
     {
-      sender: "ResearchBuddy AI",
-      senderRole: "Assistant",
-      text: "I've analyzed the new model. Calibration data for Batch 04 shows a 12% improvement in hypothesis stability. Would you like me to update the Milestone Tracker?",
+      sender: "RRaccoon Scout AI",
+      senderRole: "AI Co-Author Assistant",
+      avatar: RRACCOON_SCOUT_IMG,
+      text: "🐾 I've analyzed the new model! Calibration data for Batch 04 shows a 12% improvement in hypothesis stability. Would you like me to update the Milestone Tracker?",
       time: "Just now",
       isAi: true,
       actions: [

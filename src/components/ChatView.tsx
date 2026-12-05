@@ -6,6 +6,7 @@ import {
   Users, Sliders, Globe, Layers, FileText
 } from "lucide-react";
 import { Match, Message } from "../types";
+import { RRACCOON_SCOUT_IMG } from "../assets/mascot";
 
 interface ChatViewProps {
   currentUser: any;
@@ -51,7 +52,7 @@ export function ChatView({ currentUser, activeMatches, onViewProfile, onTriggerU
       id: "hist_1",
       paperName: "Draft_Methods_Section.docx",
       promptUsed: "Standard core abstraction check",
-      summary: "[ResearchBuddy Academic Core - Safe Local Engine]\nEvaluated draft methods section. Standard spatial grid formulation is suitable, but we suggest verifying temporal anomaly convergence speeds prior to compilation.",
+      summary: "[RRaccoon Academic Scout - Gemini 3.5 Flash]\nEvaluated draft methods section. Standard spatial grid formulation is suitable, but we suggest verifying temporal anomaly convergence speeds prior to compilation.",
       date: "11:24 AM"
     }
   ]);
@@ -804,14 +805,19 @@ export function ChatView({ currentUser, activeMatches, onViewProfile, onTriggerU
           </div>
 
           {/* Assistant Header block */}
-          <div className="p-4 border-b border-slate-200 bg-white flex-shrink-0">
-            <h3 className="font-sans font-black text-xs text-indigo-950 uppercase tracking-widest flex items-center gap-1.5">
-              <Sparkles className="w-4 h-4 text-amber-500 fill-amber-500" />
-              <span>AI Lab Assistant</span>
-            </h3>
-            <p className="text-[9px] text-slate-400 mt-0.5 font-bold uppercase tracking-wider">
-              {userTier === "platinum" ? "Platinum Suite (All tools)" : "Gold Suite (Summarizer & Datasets)"}
-            </p>
+          <div className="p-3.5 border-b border-slate-200 bg-white flex-shrink-0 flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl overflow-hidden ring-2 ring-indigo-500/30 shrink-0 bg-slate-900">
+              <img src={RRACCOON_SCOUT_IMG} alt="RRaccoon Scout AI" className="w-full h-full object-cover object-top" />
+            </div>
+            <div>
+              <h3 className="font-sans font-black text-xs text-indigo-950 uppercase tracking-widest flex items-center gap-1.5">
+                <span>RRaccoon Scout AI</span>
+                <span className="bg-amber-100 text-amber-900 border border-amber-300 font-mono text-[7px] px-1 py-0.2 rounded font-black">PRO</span>
+              </h3>
+              <p className="text-[8.5px] text-slate-400 font-bold uppercase tracking-wider">
+                Gemini 3.5 Flash Co-Author Copilot
+              </p>
+            </div>
           </div>
 
           {/* AI 5-Tab Selectors with padlock displays */}

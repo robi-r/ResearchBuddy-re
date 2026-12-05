@@ -134,9 +134,9 @@ export function CollabsView({
 
       {/* Main Header */}
       <header className="space-y-1">
-        <h2 className="font-sans font-black text-xl text-slate-900">Your Collaborations</h2>
+        <h2 className="font-sans font-black text-xl text-slate-900">Your Collaborations &amp; Labs</h2>
         <p className="text-xs font-semibold text-slate-500 leading-normal">
-          Manage your active research agreements and review incoming collaboration requests. Active workspaces are bound to co-author subscription limitations.
+          Manage your active research agreements and review incoming collaboration requests scouted by RRaccoon for Google AI Builder Cup.
         </p>
       </header>
 

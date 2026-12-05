@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Check, User, Save, Building, Award, Heart, HelpCircle, Briefcase, Sparkles, Camera, Upload, Plus, Trash, BookOpen } from "lucide-react";
+import { RRACCOON_SCOUT_IMG } from "../assets/mascot";
 
 interface ProfileViewProps {
   currentUser: any;
@@ -7,6 +8,7 @@ interface ProfileViewProps {
 }
 
 const AVATAR_PRESETS = [
+  { url: RRACCOON_SCOUT_IMG, name: "Rocky the RRaccoon Scout" },
   { url: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=150&auto=format&fit=crop", name: "Dr. Sarah" },
   { url: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop", name: "PhD Scholar" },
   { url: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=150&auto=format&fit=crop", name: "Dr. Elena" },
@@ -119,9 +121,9 @@ export function ProfileView({ currentUser, onUpdateUser }: ProfileViewProps) {
   return (
     <div className="max-w-md mx-auto py-4 px-4 space-y-6 animate-fade-in pb-16">
       <header className="space-y-1">
-        <h2 className="font-sans font-black text-xl text-slate-900">Research Portfolio Intent</h2>
+        <h2 className="font-sans font-black text-xl text-slate-900">Research Portfolio &amp; Scout Intent</h2>
         <p className="text-xs font-semibold text-slate-500 leading-normal">
-          Refine your co-author matching vectors. Adjusting your skills or research need triggers real-time cosine similarity re-indexing on our Express database.
+          Refine your co-author matching vectors so RRaccoon can scout higher-synergy research partners for the Google AI Builder Cup.
         </p>
       </header>
 

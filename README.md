@@ -1,6 +1,15 @@
-# ResearchBuddy 🎓
+# RRaccoon 🦝🎓
+### AI-Powered Research Partner Scout | Google AI Builder Cup
 
-ResearchBuddy is a highly polished, gamified academic collaboration matcher tailored for researchers, PhD scholars, and Computer Science fellows. It streamlines the co-author discovery pipeline by matching complementary skill sets, publication histories, and active research intents.
+**RRaccoon** is an intelligent, gamified academic collaboration matcher and co-author scout created for the **Google AI Builder Cup**. The core theme features our mascot **Rocky the RRaccoon Scout**, who scavenges the academic landscape to find high-synergy research partners, matching complementary skill sets, publication targets, and active hypotheses.
+
+---
+
+## 🦝 Mascot Theme & Narrative
+- **Rocky the RRaccoon Scout**: Our clever researcher raccoon mascot wearing glasses, vest, and graduation cap, equipped with a magnifying glass to sniff out hidden research synergies.
+- **RRaccoon's Sniff Test**: Semantic vector analysis comparing researcher intents, target publication venues, and methodology keywords using Gemini 3.5 Flash.
+- **Paw-some Handshakes**: Celebratory match flow with certificate scrolls when a mutual co-author handshake is formed.
+- **1-Page Submission Kit**: Dual Model Card and Data Card printable on exactly 1 page for Google AI Builder Cup judges.
 
 ---
 

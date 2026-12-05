@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { GraduationCap, Database, RefreshCw, LogOut, Compass, MessageSquare, UserCheck, Sparkles, Check, Users } from "lucide-react";
+import { GraduationCap, Database, RefreshCw, LogOut, Compass, MessageSquare, UserCheck, Sparkles, Check, Users, FileText } from "lucide-react";
 
 import { Profile, Persona, Match, Message } from "./types";
 import { PersonaLanding } from "./components/PersonaLanding";
@@ -9,8 +9,10 @@ import { DiscoveryView } from "./components/DiscoveryView";
 import { CollabsView } from "./components/CollabsView";
 import { ChatView } from "./components/ChatView";
 import { ProfileView } from "./components/ProfileView";
+import { SubmissionKitView } from "./components/SubmissionKitView";
 import { DatabaseMigrations } from "./components/DatabaseMigrations";
-import { ResearchBuddyLogo } from "./components/ResearchBuddyLogo";
+import { RRaccoonLogo } from "./components/RRaccoonLogo";
+import { RRACCOON_MATCH_FOUND_IMG, RRACCOON_SCOUT_IMG } from "./assets/mascot";
 import { ProfileModal } from "./components/ProfileModal";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -18,7 +20,7 @@ export default function App() {
   const [userSession, setUserSession] = useState<any | null>(null);
   const [showBillingModal, setShowBillingModal] = useState(false);
   const [upgrading, setUpgrading] = useState(false);
-  const [currentTab, setCurrentTab] = useState<"match" | "discovery" | "collabs" | "chat" | "profile">("match");
+  const [currentTab, setCurrentTab] = useState<"match" | "discovery" | "collabs" | "chat" | "profile" | "submission-kit">("match");
   const [activeMatches, setActiveMatches] = useState<Match[]>([]);
   const [likesCount, setLikesCount] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -219,11 +221,18 @@ export default function App() {
       {/* Persistence Global Navigation Header */}
       <header className="sticky top-0 bg-white/95 backdrop-blur-md border-b border-slate-200/80 z-40 transition-all shadow-sm">
         <div className="flex h-16 justify-between items-center max-w-7xl mx-auto px-4 w-full">
-          <div className="flex items-center gap-2.5">
-            <ResearchBuddyLogo size={42} className="shrink-0" />
+          <div className="flex items-center gap-3">
+            <RRaccoonLogo size={42} className="shrink-0" />
             <div className="flex flex-col">
-              <span className="font-sans font-black text-lg text-slate-950 tracking-tight leading-none">ResearchBuddy</span>
-              <span className="text-[9px] font-mono text-slate-400 mt-0.5 tracking-wider uppercase bg-slate-50 border border-slate-100 px-1.5 py-0.5 rounded-full w-fit">Co-Author Match</span>
+              <div className="flex items-center gap-1.5">
+                <span className="font-sans font-black text-lg text-slate-950 tracking-tight leading-none">RRaccoon</span>
+                <span className="bg-amber-100 text-amber-900 border border-amber-300 font-mono font-extrabold text-[8px] uppercase px-1.5 py-0.5 rounded-full">
+                  AI Scout
+                </span>
+              </div>
+              <span className="text-[9px] font-mono text-slate-400 mt-0.5 tracking-wider uppercase bg-slate-50 border border-slate-100 px-1.5 py-0.5 rounded-full w-fit">
+                Google AI Builder Cup
+              </span>
             </div>
           </div>
 
@@ -286,6 +295,16 @@ export default function App() {
               >
                 <UserCheck className="w-3.5 h-3.5" />
                 <span>Profile</span>
+              </button>
+
+              <button
+                onClick={() => setCurrentTab("submission-kit")}
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer border-none ${
+                  currentTab === "submission-kit" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-805"
+                }`}
+              >
+                <FileText className="w-3.5 h-3.5 text-indigo-600" />
+                <span>Submission Kit</span>
               </button>
             </nav>
           )}
@@ -358,7 +377,7 @@ export default function App() {
 
         {/* Persistent bottom mobile safe nav indicator bar */}
         {userSession && (
-          <div className="md:hidden border-t border-slate-200 grid grid-cols-5 text-center bg-white py-1.5">
+          <div className="md:hidden border-t border-slate-200 grid grid-cols-6 text-center bg-white py-1.5">
             <button
               onClick={() => setCurrentTab("match")}
               className={`flex flex-col items-center justify-center py-1 bg-transparent border-none cursor-pointer ${
@@ -413,6 +432,16 @@ export default function App() {
               <UserCheck className="w-4 h-4" />
               <span className="text-[9px] mt-0.5">Profile</span>
             </button>
+
+            <button
+              onClick={() => setCurrentTab("submission-kit")}
+              className={`flex flex-col items-center justify-center py-1 bg-transparent border-none cursor-pointer ${
+                currentTab === "submission-kit" ? "text-slate-950 font-black" : "text-slate-400 font-semibold"
+              }`}
+            >
+              <FileText className="w-4 h-4 text-indigo-600" />
+              <span className="text-[9px] mt-0.5">Dossier</span>
+            </button>
           </div>
         )}
       </header>
@@ -435,10 +464,10 @@ export default function App() {
                 <div className="space-y-1">
                   <div className="flex items-center gap-1 text-[10px] font-mono font-bold text-amber-400 uppercase tracking-widest leading-none">
                     <Sparkles className="w-4 h-4 fill-amber-400" />
-                    <span>PI Subscription Hub</span>
+                    <span>RRaccoon PI Subscription Hub</span>
                   </div>
-                  <h3 className="font-serif text-xl font-bold">ResearchBuddy Tier Upgrades</h3>
-                  <p className="text-[11px] text-slate-350">Choose between Gold and Platinum tiers for maximum co-author matching scaling.</p>
+                  <h3 className="font-serif text-xl font-bold">RRaccoon Laboratory Tier Upgrades</h3>
+                  <p className="text-[11px] text-slate-350">Choose between Gold and Platinum tiers to expand RRaccoon's scout capacity & co-author slots.</p>
                 </div>
               </div>
 
@@ -640,6 +669,12 @@ export default function App() {
                         }}
                       />
                     )}
+
+                    {currentTab === "submission-kit" && (
+                      <SubmissionKitView
+                        currentUser={userSession}
+                      />
+                    )}
                   </>
                 )}
               </div>
@@ -660,21 +695,33 @@ export default function App() {
             {/* Ambient Background Glow Layer */}
             <div className="absolute w-[350px] h-[350px] bg-emerald-500/20 rounded-full blur-[120px] -z-10 animate-pulse" />
 
-            <div className="max-w-md space-y-8 animate-scale-up">
+            <div className="max-w-md space-y-5 animate-scale-up">
               
+              {/* Mascot celebration illustration */}
+              <div className="relative mx-auto w-32 h-32 rounded-3xl overflow-hidden ring-4 ring-emerald-400/50 shadow-2xl bg-slate-900">
+                <img
+                  src={RRACCOON_MATCH_FOUND_IMG}
+                  alt="RRaccoon Match Found!"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute bottom-1 right-1 bg-amber-400 text-slate-950 font-mono font-black text-[9px] px-2 py-0.5 rounded-full border border-slate-900 shadow">
+                  MATCH!
+                </div>
+              </div>
+
               {/* Badge label */}
               <div className="inline-flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-400/30 text-emerald-400 px-4 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-widest mx-auto">
                 <Sparkles className="w-4 h-4 text-emerald-400 animate-spin" />
-                <span>Mutual Handshake Established</span>
+                <span>RRaccoon Scout Handshake Established</span>
               </div>
 
               {/* Title description */}
-              <div className="space-y-2">
-                <h1 className="font-sans text-4xl md:text-5xl font-black text-white tracking-tight leading-none">
-                  It's a Research Match!
+              <div className="space-y-1.5">
+                <h1 className="font-sans text-3xl md:text-4xl font-black text-white tracking-tight leading-none">
+                  Paw-some Match Found!
                 </h1>
-                <p className="text-slate-400 text-sm max-w-sm mx-auto font-semibold">
-                  Co-author workspaces unlocked. Shared telemetry records are synchronization-ready.
+                <p className="text-slate-300 text-xs max-w-sm mx-auto font-semibold">
+                  RRaccoon scouted and matched your complementary research methodology. Co-author workspace unlocked!
                 </p>
               </div>
 

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
-import { ArrowRight, Sparkles, Terminal, LogIn, Mail, Lock, User, PlusCircle, ShieldAlert, Check } from "lucide-react";
+import { ArrowRight, Sparkles, Terminal, LogIn, Mail, Lock, User, PlusCircle, ShieldAlert, Check, Award } from "lucide-react";
 import { Persona } from "../types";
+import { RRACCOON_SCOUT_IMG } from "../assets/mascot";
 
 // Pre-defined Judge Personas
 export const JUDGE_PERSONAS: Persona[] = [
@@ -102,20 +103,56 @@ export function PersonaLanding({ onSelectPersona, onCustomStart, onManualAuthSuc
   };
 
   return (
-    <div className="space-y-12 animate-fade-in max-w-5xl mx-auto px-4 mt-8 pb-16 relative">
+    <div className="space-y-10 animate-fade-in max-w-5xl mx-auto px-4 mt-6 pb-16 relative">
       
-      {/* Brand Header */}
-      <header className="text-center space-y-4 max-w-3xl mx-auto">
-        <div className="inline-flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-full border border-slate-200 text-[11px] font-mono text-slate-600 mb-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>Simple Mechanics: swipes, limits, & unlocks</span>
+      {/* Brand Header with RRaccoon Mascot Hero */}
+      <header className="space-y-4 max-w-4xl mx-auto">
+        <div className="bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-950 text-white rounded-[32px] p-6 sm:p-8 shadow-xl border border-indigo-900/50 relative overflow-hidden flex flex-col md:flex-row items-center gap-6">
+          
+          {/* Background Ambient Glow */}
+          <div className="absolute -top-16 -right-16 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-16 -left-16 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+
+          {/* Mascot Portrait Card */}
+          <div className="relative shrink-0 group">
+            <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl overflow-hidden ring-4 ring-amber-400/80 shadow-2xl bg-slate-800 transition-transform duration-300 group-hover:scale-105">
+              <img
+                src={RRACCOON_SCOUT_IMG}
+                alt="Rocky the RRaccoon Scout"
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
+            <div className="absolute -bottom-2 -right-2 bg-amber-400 text-slate-950 font-mono font-black text-[9px] uppercase px-2 py-0.5 rounded-full border-2 border-slate-900 shadow">
+              SCOUT AI
+            </div>
+          </div>
+
+          {/* Intro Text & Raccoon Mascot Speech */}
+          <div className="space-y-2.5 text-center md:text-left flex-grow">
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
+              <span className="bg-amber-400/20 text-amber-300 border border-amber-400/40 font-mono font-black text-[9px] uppercase px-2.5 py-1 rounded-full flex items-center gap-1">
+                <Award className="w-3.5 h-3.5 text-amber-400" />
+                Google AI Builder Cup
+              </span>
+              <span className="bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 font-mono font-bold text-[9px] uppercase px-2.5 py-1 rounded-full flex items-center gap-1">
+                <Sparkles className="w-3 h-3 text-indigo-400 animate-spin-slow" />
+                Gemini 3.5 Flash Powered
+              </span>
+            </div>
+
+            <h1 className="font-sans text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+              Meet RRaccoon: Your AI Research Partner Scout
+            </h1>
+
+            <div className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3 text-xs text-slate-200 leading-relaxed font-semibold italic text-left">
+              🐾 <strong className="text-amber-300 not-italic">Rocky RRaccoon:</strong> &ldquo;Don&apos;t do research alone! I scour the scientific landscape to sniff out the perfect co-author for your papers, grant proposals, and experiments.&rdquo;
+            </div>
+
+            <p className="text-slate-400 text-xs font-medium">
+              Select a simulated judge persona below to test RRaccoon&apos;s semantic matchmaking instantly, or log in with your custom credentials.
+            </p>
+          </div>
         </div>
-        <h1 className="font-sans text-4xl md:text-5xl font-extrabold text-slate-905 tracking-tight leading-none">
-          Select your persona.
-        </h1>
-        <p className="text-slate-500 max-w-2xl mx-auto text-base leading-relaxed font-semibold">
-          Experience semantic matchmaking through the eyes of our core users. Simulated judge profiles instantly match you with optimal co-authors in our high-dimensional database.
-        </p>
       </header>
 
       {/* Persona Cards Grid */}

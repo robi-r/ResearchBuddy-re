@@ -206,11 +206,11 @@ export function DiscoveryView({ currentUser, onViewProfile }: DiscoveryViewProps
         <div className="relative z-10 space-y-2">
           <div className="flex items-center gap-1.5 bg-indigo-500/10 border border-indigo-500/20 px-3 py-1 rounded-full w-fit">
             <GraduationCap className="w-3.5 h-3.5 text-indigo-400" />
-            <span className="text-[10px] font-black uppercase tracking-wider text-indigo-300">Scholarly Workspace</span>
+            <span className="text-[10px] font-black uppercase tracking-wider text-indigo-300">RRaccoon Scholarly Workspace</span>
           </div>
-          <h2 className="text-2xl font-black tracking-tight leading-none text-slate-50">Co-Author Discovery</h2>
+          <h2 className="text-2xl font-black tracking-tight leading-none text-slate-50">RRaccoon Co-Author Discovery</h2>
           <p className="text-xs text-slate-300 font-medium max-w-md leading-relaxed">
-            Publish ongoing project abstracts, draft papers, or open publications. Call for peer review or query specialized teams directly in the cluster feed.
+            Scout ongoing project abstracts, draft papers, or open publications for the Google AI Builder Cup. Call for peer review or query specialized researchers in the cluster feed.
           </p>
         </div>
       </div>

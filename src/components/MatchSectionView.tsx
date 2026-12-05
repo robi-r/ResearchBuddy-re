@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { X, GraduationCap, Sparkles, CheckCircle2 } from "lucide-react";
+import { X, GraduationCap, Sparkles, CheckCircle2, Award } from "lucide-react";
 import { Profile } from "../types";
+import { RRACCOON_SCOUT_IMG } from "../assets/mascot";
 import { motion, AnimatePresence } from "motion/react";
 
 interface MatchSectionViewProps {
@@ -97,12 +98,27 @@ export function MatchSectionView({ currentUser, activeMatchCount, onMatchSuccess
         </div>
       )}
 
-      {/* Stats microbar */}
-      <div className="flex justify-between items-center bg-white border border-slate-200 rounded-[14px] px-4 py-2.5 shadow-sm text-xs">
-        <span className="font-semibold text-slate-400">Collaboration Slots:</span>
-        <div className="flex items-center gap-1.5">
-          <span className="font-bold text-slate-750">{activeMatchCount} / 2 workspaces locked</span>
-          <span className={`w-2.5 h-2.5 rounded-full ${reachesLimit ? "bg-amber-400" : "bg-emerald-500"}`} />
+      {/* RRaccoon Scout Radar Banner */}
+      <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl p-3 shadow-md flex items-center justify-between gap-3 border border-indigo-900/40">
+        <div className="flex items-center gap-2.5">
+          <div className="w-10 h-10 rounded-xl overflow-hidden ring-2 ring-amber-400/70 shrink-0 bg-slate-800">
+            <img src={RRACCOON_SCOUT_IMG} alt="RRaccoon Scout" className="w-full h-full object-cover object-top" />
+          </div>
+          <div>
+            <div className="flex items-center gap-1.5">
+              <span className="font-sans font-black text-xs text-white">RRaccoon Scout Radar</span>
+              <span className="bg-amber-400 text-slate-950 font-mono font-black text-[7.5px] uppercase px-1.5 py-0.2 rounded-full">
+                ACTIVE
+              </span>
+            </div>
+            <p className="text-[10px] text-slate-300 font-medium leading-tight mt-0.5">
+              🐾 Sniffing out optimal co-authors for Google AI Builder Cup
+            </p>
+          </div>
+        </div>
+        <div className="text-right shrink-0">
+          <div className="text-[10px] font-mono font-black text-amber-400">{activeMatchCount}/2 Locked</div>
+          <span className="text-[8px] text-slate-400 uppercase tracking-widest font-mono">Workspace Slots</span>
         </div>
       </div>
 
@@ -229,7 +245,7 @@ export function MatchSectionView({ currentUser, activeMatchCount, onMatchSuccess
               <div className="bg-emerald-50/70 border border-emerald-100 rounded-[18px] p-4 space-y-1.5">
                 <div className="flex items-center gap-1.5">
                   <Sparkles className="w-4 h-4 text-emerald-600 animate-pulse" />
-                  <span className="text-[10px] text-emerald-800 font-extrabold uppercase tracking-wider">AI Co-Author Handshake Compatibility</span>
+                  <span className="text-[10px] text-emerald-800 font-extrabold uppercase tracking-wider">🐾 RRaccoon&apos;s Sniff Test • Co-Author Synergy</span>
                 </div>
                 <p className="text-xs text-emerald-950 leading-relaxed font-semibold">
                   {currentProfile.aiInsight || "High-dimensional overlap found in physical state telemetry optimization frameworks."}
